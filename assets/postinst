@@ -1,0 +1,17 @@
+#!/bin/sh
+# Restart the user APPLaunch unit so the new .desktop entry shows up.
+set -e
+if [ "$1" = "configure" ]; then
+    chmod 755 /usr/share/APPLaunch/bin/mmxzero /usr/share/APPLaunch/bin/run-mmxzero 2>/dev/null || true
+    UID_L=$(pgrep -f M5CardputerZero-APPLaunch 2>/dev/null | head -n1 | xargs -r ps -o uid= -p 2>/dev/null | tr -d ' ')
+    if [ -n "${UID_L:-}" ] && command -v runuser >/dev/null 2>&1; then
+        USER_L=$(id -nu "$UID_L" 2>/dev/null || true)
+        if [ -n "${USER_L:-}" ]; then
+            runuser -u "$USER_L" -- env XDG_RUNTIME_DIR="/run/user/$UID_L" \
+                systemctl --user restart APPLaunch.service || true
+        fi
+    else
+        systemctl restart APPLaunch.service 2>/dev/null || true
+    fi
+fi
+exit 0

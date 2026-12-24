@@ -1,0 +1,9 @@
+#!/bin/sh
+# APPLaunch wrapper for MMX-Zero on CardputerZero.
+# APPLaunch runs Terminal=false entries with execlp and no argument splitting,
+# so environment (config dir, optional args) is prepared here.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+CONF="${MMX_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/mmxzero}"
+mkdir -p "$CONF" 2>/dev/null || true
+exec env MMX_HOME="$CONF" "$ROOT/bin/mmxzero" ${MMX_ARGS:-}

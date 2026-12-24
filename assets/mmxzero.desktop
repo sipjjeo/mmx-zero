@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=MMX-Zero
+Name[zh_CN]=MMX 额度站
+Comment=AI quota monitor, stock ticker, 9-axis IMU compass/HUD and ECO-Zero power for CardputerZero
+Comment[zh_CN]=AI 额度监控 · 自选股 · 9 轴指南针/AR HUD · ECO-Zero 节能
+Exec=bin/run-mmxzero
+Icon=share/images/mmxzero.png
+Terminal=false
+Categories=Utility;System;
+StartupNotify=false

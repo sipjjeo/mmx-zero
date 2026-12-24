@@ -1,0 +1,9 @@
+build/
+out/
+*.o
+*.a
+*.ppm
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log
