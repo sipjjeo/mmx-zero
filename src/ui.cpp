@@ -206,6 +206,16 @@ static void drawSpark(int x, int y, int w, int h, const float* pts, int n, float
   }
 }
 
+// 首页窗口卡：环下方只放极短的重置倒计时，避免两条长文案互相压字
+static std::string fmtDurShort(long long sec) {
+  if (sec <= 0 || sec > 365LL * 86400) return "--";
+  char b[24];
+  if (sec >= 86400) snprintf(b, sizeof(b), "%lld天", sec / 86400);
+  else if (sec >= 3600) snprintf(b, sizeof(b), "%lld时", sec / 3600);
+  else snprintf(b, sizeof(b), "%lld分", sec / 60);
+  return b;
+}
+
 // ---------------------------------------------------------------- Home
 static void drawHome() {
   int n = (int)s_snap.acc.size();
@@ -240,9 +250,9 @@ static void drawHome() {
       if (st.w5.unknown) drawText(c1, cy, mmxF12, C_DIM, "—", 1, 1); else { snprintf(b, sizeof(b), "%d%%", (int)lroundf(f5 * 100)); drawText(c1, cy, mmxF12, C_TX, b, 1, 1); }
       if (st.wk.unknown) drawText(c2, cy, mmxF12, C_DIM, "—", 1, 1); else { snprintf(b, sizeof(b), "%d%%", (int)lroundf(fw * 100)); drawText(c2, cy, mmxF12, C_TX, b, 1, 1); }
       drawText(c1, cy + r + 8, mmxF10, C_DIM, "5H 已用");
-      drawText(c1, cy + r + 21, mmxF10, st.w5.status == 3 ? C_RED : C_DIM2, st.w5.status == 3 ? "已用尽" : "重置 " + fmtDur(st.w5.resetAt - nowSec()), 0, 1);
+      drawText(c1, cy + r + 21, mmxF10, st.w5.status == 3 ? C_RED : C_DIM2, st.w5.status == 3 ? "已用尽" : ("剩 " + fmtDurShort(st.w5.resetAt - nowSec())), 1, 1);
       drawText(c2, cy + r + 8, mmxF10, C_DIM, "周 已用");
-      drawText(c2, cy + r + 21, mmxF10, st.wk.status == 3 ? C_RED : C_DIM2, st.wk.status == 3 ? "已用尽" : "重置 " + fmtDur(st.wk.resetAt - nowSec()), 0, 1);
+      drawText(c2, cy + r + 21, mmxF10, st.wk.status == 3 ? C_RED : C_DIM2, st.wk.status == 3 ? "已用尽" : ("剩 " + fmtDurShort(st.wk.resetAt - nowSec())), 1, 1);
       // pace
       std::string pace = "节奏 正常";
       if (!st.w5.unknown) {

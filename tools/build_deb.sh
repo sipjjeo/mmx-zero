@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-VER=1.3.0
+VER=1.3.1
 STAGE=out/deb/mmxzero_${VER}_arm64
 rm -rf out/deb out/*.deb
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/share/APPLaunch/applications" "$STAGE/usr/share/APPLaunch/bin" "$STAGE/usr/share/APPLaunch/share/images" out
@@ -23,7 +23,7 @@ Installed-Size: ${SIZE}
 Depends: libc6 (>= 2.28)
 Section: utils
 Priority: optional
-Homepage: https://github.com/sipjjeo/sticks3-ai-quota-monitor
+Homepage: https://github.com/sipjjeo/mmx-zero
 Description: MMX-Zero for CardputerZero - AI quota monitor, stock ticker, 9-axis IMU compass/HUD and ECO-Zero power management.
  Native fbdev/evdev app (no LVGL dependency) with 6 themes, 1:1 pixel CJK fonts,
  MiniMax/DeepSeek/Kimi/SiliconFlow/OpenRouter quota polling, Tencent stock quotes,

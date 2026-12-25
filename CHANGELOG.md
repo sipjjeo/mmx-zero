@@ -2,6 +2,20 @@
 
 本项目遵循语义化版本；包名 `mmxzero`，版本号在 `src/app.h`、`tools/build_deb.sh`、`app-builder.json` 三处保持一致。
 
+## v1.3.1 — 2026-12-25 🏪 上架 CardputerZero AppStore
+
+### Fixed
+- **首页窗口卡重置倒计时压字**：5H 与「周」两条 `重置 xx天xx时` 长文案在 320px 宽度下互相覆盖。改为环下方极短的 `剩 3天 / 剩 9时` 单段文案（`fmtDurShort`），并对不合理的 `resetAt` 兜底成 `--`。
+- `tools/build_deb.sh` 的 `Homepage` 指向旧仓库，改为 `sipjjeo/mmx-zero`。
+
+### Added
+- **Application Store 元数据**：补齐 `share_code: MMXZ`、`source_repo`、`author.github`，分类改为商店枚举 `AI` / `System Tools`，图标路径改为 `assets/mmxzero.png`，4 张**真机 320×170 截图**（首页 / 自选股 / 指南针 / AR HUD）。
+- `docs/VIDEO.md`：实机演示视频的镜头注释与观看入口。
+
+### Verified
+- `prepublish_check.py` 严格预检通过（`.desktop` / 图标 / 截图尺寸 / control 字段 / arm64）。
+- 真机 192.168.3.51：`dpkg -i` 覆盖安装 1.3.0 → 1.3.1，`APPLaunch.service` active；四屏均可经 `POST /api/screen` 切换并用 `/dev/fb0` 抓帧。
+
 ## v1.3.0 — 2026-12-24 🛩️ 实景 AR 大改版
 
 ### Added

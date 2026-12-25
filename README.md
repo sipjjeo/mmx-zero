@@ -148,7 +148,32 @@ store/          Application Store 上架素材
 
 ---
 
+---
+
+## 🎬 演示视频
+
+[![MMX-Zero 实机演示](docs/screens/01-home.png)](https://github.com/sipjjeo/mmx-zero/releases/download/v1.3.1/MMX-ZERO.mp4)
+
+▶️ 实机录像（MP4，11.6 MB）：<https://github.com/sipjjeo/mmx-zero/releases/download/v1.3.1/MMX-ZERO.mp4>
+
+镜头注释：
+
+1. **启动器**：APPLaunch 轮播里认出 MMX-Zero 图标，回车进入。
+2. **首页**：MiniMax 5H / 周双环额度、节奏与延迟、底部自选股走马灯、右侧快捷键。
+3. **自选股**：A 股 / 港股 / 美股四支，分时 sparkline，红涨绿跌。
+4. **传感器 → 指南针**：磁航向 / 真航向（含磁偏角）、水平气泡、BMM150 状态。
+5. **AR HUD**：摄像头实景 + 航空共形符号；`G` 逐档切影调（自然 / 琥珀 / 夜视 / 冷蓝 / 白热），`F` 切视野 STD / WIDE / NAT。
+6. **退出**：短按 `ESC` 逐级返回，长按 700ms 干净退回启动器。
+
+---
+
 ## 📝 更新日志
+
+**v1.3.1 — 上架应用商店** 🏪
+
+- 🐛 修掉首页两条重置倒计时在 320px 下压字（改成 `剩 3天` 极短文案）
+- 🏪 补齐商店元数据（share_code `MMXZ`、source_repo、AI / System Tools 分类），4 张截图换成真机抓帧
+- 🎬 首次收录实机演示视频
 
 **v1.3.0 — 实景 AR 大改版** 🛩️
 

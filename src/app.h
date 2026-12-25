@@ -10,7 +10,7 @@
 #define MAX_ACCOUNTS 8
 #define MAX_STOCKS 8
 #define STOCK_PTS 48
-#define MMX_VERSION "1.3.0"
+#define MMX_VERSION "1.3.1"
 
 enum AccKind { ACC_UNKNOWN = 0, ACC_WINDOW = 1, ACC_BALANCE = 2, ACC_UNSUPPORTED = 3 };
 
